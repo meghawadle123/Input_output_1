@@ -1,0 +1,48 @@
+
+<mat-card>
+<form #todoForm="ngForm" (ngSubmit)="OnAdd()">
+    <div class="form-group">
+        <label for="todoItem">Todo Item</label>
+        <input 
+        required
+        minlength="3"
+        ngModel
+        #todoItem="ngModel"
+        name="todoItem"
+        class="form-control" type="text" id="todoItem" placeholder="Enter todo item">
+
+        <strong *ngIf="todoItem.hasError('required') && todoItem.touched">
+            <p class="alert-danger" >Todo item is required</p>
+        </strong>
+        <strong *ngIf="todoItem.hasError('minlength') && todoItem.touched">
+            <p class="alert-danger" >Todo item should be minimum 3 characters</p>
+        </strong>
+        
+    </div>
+
+    <div class="form-group">
+        <label for="isActive">isActive</label>
+        <select 
+        required
+        ngModel
+        name="isActive"
+        #isActive="ngModel"
+        
+        class="form-control" id="isActive">
+            <option value="">Select</option>
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+        </select>
+    </div>  
+    <button 
+    *ngIf="!isInEditMode"
+    [disabled]="todoForm.invalid"
+    mat-raised-button color="primary">Add Todo</button>
+
+    <button 
+    *ngIf="isInEditMode"
+    (click)="onUpdate()"
+    mat-raised-button color="primary">Update Todo</button>
+    
+</form>
+</mat-card>

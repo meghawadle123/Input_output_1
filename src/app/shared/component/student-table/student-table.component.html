@@ -1,0 +1,42 @@
+
+<table class="table table-bordered" *ngIf="StdArr.length>0;else Nostudent">
+    <thead>
+        <tr>
+            <th>id</th>
+            <th>Full Name</th>
+            <th>email</th>
+            <th>contact</th>
+            <th>edit</th>
+            <th>remove</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let a of StdArr; let i = index; trackby: trackbyfun">
+            <td>{{i +1}}</td>
+            <td>{{a.fname}} {{a.lname}}</td>
+            <td>{{a.email}}</td>
+            <td>{{a.contact}}</td>
+            
+            <td>
+                <button
+                (click)="OnEdit(a)"
+                mat-mini-fab color="primary">
+                    <mat-icon>edit</mat-icon>
+                </button>
+            </td>
+            <td>
+                <button
+                (click)="Onremove(a.stdid)"
+                mat-mini-fab color="warn">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<ng-template #Nostudent>
+    <p class="text-danger">
+        No Student Data is Available
+    </p>
+</ng-template>

@@ -1,0 +1,92 @@
+<mat-card>
+    <form #prodForm="ngForm" (ngSubmit)="onAdd()">
+    <div class="form-group">
+      <label for="productname">productname*</label>
+      <input 
+      required
+      ngModel
+      minlength="6"
+      #productname="ngModel"
+      name="productname"
+      type="text" class="form-control">
+
+      <strong *ngIf="productname.touched && productname.hasError('required')">
+        <p class="text-danger">productname is Required field</p>
+      </strong>
+
+      <strong *ngIf="productname.dirty && productname.hasError('minlength')">
+        <p class="text-danger">this Field required mininmum 6 </p>
+      </strong>
+    </div>
+
+    <div class="form-group">
+      <label for="brand">brand*</label>
+      <input 
+      required
+      ngModel
+      minlength="6"
+      #brand="ngModel"
+      name="brand"
+      type="text" class="form-control">
+
+      <strong *ngIf="brand.touched && brand.hasError('required')">
+        <p class="text-danger">brand is Required field</p>
+      </strong>
+
+      <strong *ngIf="brand.dirty && brand.hasError('minlength')">
+        <p class="text-danger">this Field required mininmum 6 </p>
+      </strong>
+    </div>
+
+    <div class="form-group">
+      <label for="price">price*</label>
+      <input 
+      required
+      ngModel
+      pattern="^[0-9]+$"
+      #price="ngModel"
+      name="price"
+      type="text" class="form-control">
+
+      <strong *ngIf="price.touched && price.hasError('required')">
+        <p class="text-danger">price is Required field</p>
+      </strong>
+
+      <strong *ngIf="price.dirty && price.hasError('pattern')">
+        <p class="text-danger">This field required number </p>
+      </strong>
+    </div>
+
+    <div class="form-group">
+      <label for="imageurl">imageurl*</label>
+      <input 
+      required
+      ngModel
+      pattern="https?://.+"
+      #imageurl="ngModel"
+      name="imageurl"
+      type="text" class="form-control">
+
+      <strong *ngIf="imageurl.touched && imageurl.hasError('required')">
+        <p class="text-danger">imageurl is Required field</p>
+      </strong>
+
+       <strong *ngIf="imageurl.dirty && imageurl.hasError('pattern')">
+        <p class="text-danger">Enter the proper Img Url</p>
+      </strong> 
+
+    </div>
+
+
+<button
+*ngIf="!IsInEditMode"
+type="submit"
+mat-raised-button color="primary">Add button</button>
+<button
+(click)="Onupdate()"
+*ngIf="IsInEditMode"
+type="button"
+mat-raised-button color="primary">update button</button>
+
+    </form>
+</mat-card>

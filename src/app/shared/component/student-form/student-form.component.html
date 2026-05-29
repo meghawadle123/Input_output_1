@@ -1,0 +1,51 @@
+<mat-card>
+    <form #studentForm="ngForm" (ngSubmit)="addTodo()">
+        <div class="form-group">
+            <label for="fname">Fname*</label>
+            <input 
+            required
+            ngModel
+            #fname="ngModel"
+            name="fname"
+            class="form-control" type="text">
+        </div>
+
+        <div class="form-group">
+            <label for="lname">Lname*</label>
+            <input 
+            required
+            ngModel
+            #lname="ngModel"
+            name="lname"
+            class="form-control" type="text">
+        </div>
+
+        <div class="form-group">
+            <label for="email">email*</label>
+            <input 
+            required
+            ngModel
+            #email="ngModel"
+            name="email"
+            class="form-control" type="text">
+        </div>
+
+        <div class="form-group">
+            <label for="contact">contact*</label>
+            <input 
+            required
+            ngModel
+            #contact="ngModel"
+            name="contact"
+            class="form-control" type="text">
+        </div>
+        <button 
+        *ngIf="!IsInEditMode"
+        mat-raised-button color="primary">Add Student</button>
+
+        <button 
+        *ngIf="IsInEditMode"
+        (click)="Onupdate()"
+        mat-raised-button color="primary">Update Student</button>
+    </form>
+</mat-card>

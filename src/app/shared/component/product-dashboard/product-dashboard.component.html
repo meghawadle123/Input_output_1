@@ -1,0 +1,21 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <app-product-form
+            (emitUpdate)="onUpdate($event)"
+            [editObj]="editObj"
+            (emitAdd)="onAdd($event)"
+            ></app-product-form>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <app-product-list
+            (EmitedieId)="onEdit($event)"
+            (EmitRemoveId)="Onremove($event)"
+            [getproductArr]="productArr"
+            ></app-product-list>
+        </div>
+    </div>
+</div>
